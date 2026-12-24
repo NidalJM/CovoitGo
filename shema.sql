@@ -1,10 +1,10 @@
 CREATE DATABASE IF NOT EXISTS covoitgo;
 USE covoitgo;
 
-DROP TABLE IF EXISTS users;
-DROP TABLE IF EXISTS trips;
-DROP TABLE IF EXISTS reservations;
 DROP TABLE IF EXISTS reviews;
+DROP TABLE IF EXISTS reservations;
+DROP TABLE IF EXISTS trips;
+DROP TABLE IF EXISTS users;
 
 CREATE TABLE users(
     id INT PRIMARY KEY AUTO_INCREMENT,
@@ -31,7 +31,7 @@ CREATE TABLE reservations(
     trip_id INT NOT NULL ,
     passenger_id INT NOT NULL ,
     seats_reserved INT NOT NULL CHECK ( seats_reserved>0 ),
-    status ENUM('pending','finished','completed','cancelled',) DEFAULT 'pending',
+    status ENUM('pending','confirmed','completed','cancelled') DEFAULT 'pending',
     FOREIGN KEY (trip_id) REFERENCES trips(id),
     FOREIGN KEY (passenger_id) REFERENCES users(id)
 );
