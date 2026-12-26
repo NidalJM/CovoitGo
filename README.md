@@ -13,7 +13,7 @@ Une application web simple de covoiturage développée avec **PHP**, **MySQL**.
 ## Conception
 
 ### Diagramme de cas d'utilisation
-![Diagramme de cas d'utilisation](<docs/Untitled Diagram(4).jpg>)
+![Diagramme de cas d'utilisation](<docs/uml.jpg>)
 
 ### Modèle entité-association (ERD)
-![ERD](<docs/Untitled Diagram(5).jpg>)
+![ERD](<docs/erd.jpg>)
