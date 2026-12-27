@@ -49,7 +49,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </div>
         <div>
             <label class="block text-sm font-medium mb-1">Téléphone</label>
-            <input type="tel"name="phone_number" pattern="^(?:\+212|0)[5-7][0-9]{8}$" placeholder="Ex: 0612345678" title="Veuillez entrer un numéro de téléphone marocain valide (ex: 0612345678 ou +212612345678)." required class="w-full border rounded px-3 py-2">
+            <input type="tel" name="phone_number" pattern="^(?:\+212|0)[5-7][0-9]{8}$" placeholder="Ex: 0612345678" title="Veuillez entrer un numéro de téléphone marocain valide (ex: 0612345678 ou +212612345678)." required class="w-full border rounded px-3 py-2">
         </div>
         <div>
             <label class="block text-sm font-medium mb-1">Mot de passe</label>
