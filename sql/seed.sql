@@ -1,4 +1,5 @@
 USE covoitgo;
+SET NAMES utf8mb4;
 
 INSERT INTO users (full_name, email, phone_number, password) VALUES
 ('Youssef Alami', 'youssef@covoitgo.ma', '0611223344', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi'),
