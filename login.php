@@ -1,6 +1,8 @@
 <?php
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 require_once 'config/db.php';
-require_once 'includes/header.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $email = $_POST['email'];
@@ -14,12 +16,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($user && password_verify($pass, $user['password'])) {
         $_SESSION['user_id']   = $user['id'];
         $_SESSION['user_name'] = $user['full_name'];
-        header("Location: /index.php");
+        header("Location: index.php");
         exit;
     } else {
         $error = "Email ou mot de passe incorrect.";
     }
 }
+
+require_once 'includes/header.php';
 ?>
 
 <div class="max-w-md mx-auto bg-white p-6 rounded-lg shadow">

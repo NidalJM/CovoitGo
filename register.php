@@ -3,18 +3,22 @@ require_once 'config/db.php';
 require_once 'includes/header.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $name  = $_POST['full_name'];
-    $email = $_POST['email'];
-    $phone = $_POST['phone_number'];
+    $name  = trim($_POST['full_name']);
+    $email = trim($_POST['email']);
+    $phone = trim($_POST['phone_number']);
     $pass  = password_hash($_POST['password'], PASSWORD_DEFAULT);
 
-    try {
-        $stmt = $conn->prepare("INSERT INTO users (full_name, email, phone_number, password) VALUES (?, ?, ?, ?)");
-        $stmt->bind_param("ssss", $name, $email, $phone, $pass);
-        $stmt->execute();
-        $success = "Compte créé !";
-    } catch (mysqli_sql_exception $e) {
-        $error = "Cet email est déjà utilisé.";
+    if (!preg_match('/^(?:\+212|0)[5-7][0-9]{8}$/', $phone)) {
+        $error = "Veuillez entrer un numéro de téléphone marocain valide (ex: 0612345678).";
+    } else {
+        try {
+            $stmt = $conn->prepare("INSERT INTO users (full_name, email, phone_number, password) VALUES (?, ?, ?, ?)");
+            $stmt->bind_param("ssss", $name, $email, $phone, $pass);
+            $stmt->execute();
+            $success = "Compte créé !";
+        } catch (mysqli_sql_exception $e) {
+            $error = "Cet email est déjà utilisé.";
+        }
     }
 }
 ?>
@@ -45,7 +49,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </div>
         <div>
             <label class="block text-sm font-medium mb-1">Téléphone</label>
-            <input type="text" name="phone_number" required class="w-full border rounded px-3 py-2">
+            <input type="tel"name="phone_number" pattern="^(?:\+212|0)[5-7][0-9]{8}$" placeholder="Ex: 0612345678" title="Veuillez entrer un numéro de téléphone marocain valide (ex: 0612345678 ou +212612345678)." required class="w-full border rounded px-3 py-2">
         </div>
         <div>
             <label class="block text-sm font-medium mb-1">Mot de passe</label>
