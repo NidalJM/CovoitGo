@@ -114,6 +114,4 @@ require_once 'includes/header.php';
         <?php endif; ?>
     </div>
 </div>
-</main>
-</body>
-</html>
+</main></body></html>
