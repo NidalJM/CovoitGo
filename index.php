@@ -36,33 +36,37 @@ $trips = $stmt->get_result();
     <?php endif; ?>
 </form>
 
-<div class="grid gap-4 md:grid-cols-2">
-    <?php while ($trip = $trips->fetch_assoc()): ?>
-        <div class="bg-white p-5 rounded-lg shadow border border-gray-100 flex flex-col justify-between">
-            <div>
-                <div class="flex justify-between items-start mb-2">
-                    <h2 class="text-lg font-bold text-gray-800">
-                        <?= htmlspecialchars($trip['departure_city']) ?> → <?= htmlspecialchars($trip['arrival_city']) ?>
-                    </h2>
-                    <span class="text-lg font-bold text-indigo-600"><?= $trip['price'] ?> DH</span>
+<?php if ($trips->num_rows === 0): ?>
+    <p class="text-gray-500 text-sm bg-white p-5 rounded-lg shadow border">Aucun trajet trouvé.</p>
+<?php else: ?>
+    <div class="grid gap-4 md:grid-cols-2">
+        <?php while ($trip = $trips->fetch_assoc()): ?>
+            <div class="bg-white p-5 rounded-lg shadow border border-gray-100 flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-start mb-2">
+                        <h2 class="text-lg font-bold text-gray-800">
+                            <?= htmlspecialchars($trip['departure_city']) ?> → <?= htmlspecialchars($trip['arrival_city']) ?>
+                        </h2>
+                        <span class="text-lg font-bold text-indigo-600"><?= $trip['price'] ?> DH</span>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-1">
+                        Date : <?= $trip['trip_date'] ?> à <?= substr($trip['trip_hour'], 0, 5) ?>
+                    </p>
+                    <p class="text-sm text-gray-600 mb-1">
+                        Conducteur : <?= htmlspecialchars($trip['full_name']) ?>
+                    </p>
+                    <p class="text-sm text-gray-600 mb-4">
+                        Places disponibles : <?= $trip['available_seats'] ?>
+                    </p>
                 </div>
-                <p class="text-sm text-gray-600 mb-1">
-                    Date : <?= $trip['trip_date'] ?> à <?= substr($trip['trip_hour'], 0, 5) ?>
-                </p>
-                <p class="text-sm text-gray-600 mb-1">
-                    Conducteur : <?= htmlspecialchars($trip['full_name']) ?>
-                </p>
-                <p class="text-sm text-gray-600 mb-4">
-                    Places disponibles : <?= $trip['available_seats'] ?>
-                </p>
+                <a href="/trip_details.php?id=<?= $trip['id'] ?>"
+                   class="text-center bg-indigo-50 text-indigo-700 font-medium py-2 rounded hover:bg-indigo-100">
+                    Voir détails / Réserver
+                </a>
             </div>
-            <a href="/trip_details.php?id=<?= $trip['id'] ?>"
-               class="text-center bg-indigo-50 text-indigo-700 font-medium py-2 rounded hover:bg-indigo-100">
-                Voir détails / Réserver
-            </a>
-        </div>
-    <?php endwhile; ?>
-</div>
+        <?php endwhile; ?>
+    </div>
+<?php endif; ?>
 
 </main>
 </body>
